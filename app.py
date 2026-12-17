@@ -28,18 +28,22 @@ def load_data() -> pd.DataFrame:
 df = load_data()
 
 
-def value_for(statistic: str) -> float:
-    rows = df.loc[df["statistic"] == statistic, "value"]
-    return float(rows.iloc[0]) if not rows.empty else 0.0
+def value_for(fragment: str) -> float:
+    """Return the numeric value of the first statistic containing fragment."""
+    mask = df["statistic"].str.contains(
+        fragment, case=False, na=False, regex=False
+    )
+    values = pd.to_numeric(df.loc[mask, "value"], errors="coerce").dropna()
+    return float(values.iloc[0]) if not values.empty else 0.0
 
 
 st.title("Saudi Arabia AI Statistics 2026 Explorer")
 st.markdown(
     "Explore 19 headline indicators on artificial intelligence in Saudi "
     "Arabia, compiled by SaudiWe from official Saudi sources including "
-    "CST, SDAIA, GASTAT, the National Centre for AI and the Ministry of "
-    "Commerce. Search the table, compare the charts and follow each "
-    "indicator back to its original source."
+    "SDAIA, GASTAT and the Saudi Ministry of Commerce. Search the "
+    "table, compare the charts and follow each indicator back to its "
+    "original source."
 )
 
 metric_1, metric_2, metric_3 = st.columns(3)
@@ -47,7 +51,7 @@ metric_1.metric("Indicators", len(df))
 metric_2.metric("Sources", int(df["source"].nunique()))
 metric_3.metric(
     "AI-related registrations",
-    f"{value_for('AI-related commercial registrations'):,.0f}",
+    f"{value_for('AI-related business registrations'):,.0f}",
 )
 
 st.header("Charts")
@@ -59,10 +63,10 @@ with left:
     adoption = pd.DataFrame(
         {
             "Share (%)": [
-                value_for("Individuals who know what AI is (%)"),
-                value_for("Individuals who know real-world AI uses (%)"),
+                value_for("Know what AI is"),
+                value_for("Know real-world AI uses"),
                 value_for(
-                    "AI use among internet-using establishments (%)"
+                    "AI use among internet-using establishments"
                 ),
             ]
         },
@@ -84,16 +88,16 @@ with right:
     registrations = pd.DataFrame(
         {
             "Registrations": [
-                value_for("AI-related commercial registrations"),
-                value_for("Cloud commercial registrations"),
-                value_for("Cybersecurity commercial registrations"),
+                value_for("AI-related business registrations"),
+                value_for("Cloud computing business registrations"),
+                value_for("Cybersecurity business registrations"),
             ]
         },
         index=["AI-related", "Cloud", "Cybersecurity"],
     )
     st.bar_chart(registrations)
     st.caption(
-        "AI-related commercial registrations (24,693) lead cloud "
+        "AI-related business registrations (24,693) lead cloud "
         "(7,362) and cybersecurity (11,274) registrations."
     )
 
@@ -101,11 +105,9 @@ st.subheader("Government AI readiness (%)")
 readiness = pd.DataFrame(
     {
         "Share (%)": [
-            value_for("Government bodies with AI strategy (%)"),
-            value_for(
-                "Government bodies using/developing AI solutions (%)"
-            ),
-            value_for("ICT sector establishments using AI (%)"),
+            value_for("Government bodies with an AI strategy"),
+            value_for("Government bodies using or developing AI"),
+            value_for("AI use in ICT sector"),
         ]
     },
     index=[
@@ -117,15 +119,15 @@ readiness = pd.DataFrame(
 st.bar_chart(readiness)
 st.caption(
     "90% of government bodies have an AI strategy and 97% are using "
-    "or developing AI solutions, while 61.1% of ICT sector "
-    "establishments use AI."
+    "or developing AI, while 61.1% of ICT sector establishments "
+    "use AI."
 )
 
 st.header("Explore the 19 indicators")
 
 search = st.text_input(
     "Search the indicators",
-    placeholder="Try 'registrations', 'CST' or 'training'...",
+    placeholder="Try 'registrations', 'GASTAT' or 'training'...",
 )
 selected_sources = st.multiselect(
     "Filter by source",
