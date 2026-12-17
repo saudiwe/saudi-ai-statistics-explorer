@@ -7,6 +7,7 @@ by SaudiWe. The underlying dataset is archived on Zenodo with DOI
 
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -37,6 +38,25 @@ def value_for(fragment: str) -> float:
     return float(values.iloc[0]) if not values.empty else 0.0
 
 
+def bar_chart(data: pd.DataFrame, value_title: str, ymax: float) -> None:
+    """Render a bar chart with a fixed y-axis domain starting at zero."""
+    chart = (
+        alt.Chart(data)
+        .mark_bar()
+        .encode(
+            x=alt.X("Category:N", sort=None, title=None),
+            y=alt.Y(
+                "Value:Q",
+                scale=alt.Scale(domain=[0, ymax]),
+                title=value_title,
+            ),
+            tooltip=["Category", "Value"],
+        )
+        .properties(height=320)
+    )
+    st.altair_chart(chart, width="stretch")
+
+
 st.title("Saudi Arabia AI Statistics 2026 Explorer")
 st.markdown(
     "Explore 19 headline indicators on artificial intelligence in Saudi "
@@ -62,21 +82,21 @@ with left:
     st.subheader("The AI adoption gap (%)")
     adoption = pd.DataFrame(
         {
-            "Share (%)": [
+            "Category": [
+                "Know what AI is",
+                "Know real-world AI uses",
+                "Establishments using AI",
+            ],
+            "Value": [
                 value_for("Know what AI is"),
                 value_for("Know real-world AI uses"),
                 value_for(
                     "AI use among internet-using establishments"
                 ),
-            ]
-        },
-        index=[
-            "Know what AI is",
-            "Know real-world AI uses",
-            "Establishments using AI",
-        ],
+            ],
+        }
     )
-    st.bar_chart(adoption)
+    bar_chart(adoption, "Share (%)", 100)
     st.caption(
         "Awareness is high, but establishment-level adoption lags: "
         "84% know what AI is, 74% know real-world AI uses and "
@@ -87,15 +107,15 @@ with right:
     st.subheader("Commercial registrations by technology")
     registrations = pd.DataFrame(
         {
-            "Registrations": [
+            "Category": ["AI-related", "Cloud", "Cybersecurity"],
+            "Value": [
                 value_for("AI-related business registrations"),
                 value_for("Cloud computing business registrations"),
                 value_for("Cybersecurity business registrations"),
-            ]
-        },
-        index=["AI-related", "Cloud", "Cybersecurity"],
+            ],
+        }
     )
-    st.bar_chart(registrations)
+    bar_chart(registrations, "Registrations", 26000)
     st.caption(
         "AI-related business registrations (24,693) lead cloud "
         "(7,362) and cybersecurity (11,274) registrations."
@@ -104,19 +124,19 @@ with right:
 st.subheader("Government AI readiness (%)")
 readiness = pd.DataFrame(
     {
-        "Share (%)": [
+        "Category": [
+            "Government bodies with an AI strategy",
+            "Government bodies using or developing AI",
+            "ICT sector establishments using AI",
+        ],
+        "Value": [
             value_for("Government bodies with an AI strategy"),
             value_for("Government bodies using or developing AI"),
             value_for("AI use in ICT sector"),
-        ]
-    },
-    index=[
-        "Government bodies with an AI strategy",
-        "Government bodies using or developing AI",
-        "ICT sector establishments using AI",
-    ],
+        ],
+    }
 )
-st.bar_chart(readiness)
+bar_chart(readiness, "Share (%)", 100)
 st.caption(
     "90% of government bodies have an AI strategy and 97% are using "
     "or developing AI, while 61.1% of ICT sector establishments "
