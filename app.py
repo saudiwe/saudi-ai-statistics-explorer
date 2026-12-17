@@ -146,8 +146,8 @@ if selected_sources:
 
 st.caption(f"Showing {len(filtered)} of {len(df)} indicators")
 st.dataframe(
-    filtered,
-    use_container_width=True,
+    filtered.fillna(""),
+    width="stretch",
     hide_index=True,
     column_config={
         "statistic": st.column_config.TextColumn(
