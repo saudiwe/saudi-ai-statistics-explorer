@@ -1,10 +1,12 @@
 # Saudi Arabia AI Statistics 2026 Explorer
 
-A Streamlit app for exploring 19 headline indicators on artificial intelligence in Saudi Arabia, compiled by SaudiWe from official Saudi sources including CST, SDAIA, GASTAT, the National Centre for AI and the Ministry of Commerce.
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://saudi-ai-statistics-explorer.streamlit.app)
 
-## Links
+A Streamlit app for exploring 19 headline indicators on artificial intelligence in Saudi Arabia, compiled by SaudiWe from official Saudi sources including SDAIA, GASTAT and the Saudi Ministry of Commerce.
 
-- **Streamlit app:** https://saudi-ai-statistics-explorer.streamlit.app (deployment from this repository on Streamlit Community Cloud is in progress)
+## Live app
+
+- **Streamlit app:** [https://saudi-ai-statistics-explorer.streamlit.app](https://saudi-ai-statistics-explorer.streamlit.app)
 - **Statistics portal:** [Saudi Arabia AI Statistics 2026 - SaudiWe](https://saudiwe.com/en/saudi-arabia-ai-statistics-2026/)
 - **Dataset DOI:** [10.5281/zenodo.25190857](https://doi.org/10.5281/zenodo.25190857)
 
@@ -13,7 +15,7 @@ A Streamlit app for exploring 19 headline indicators on artificial intelligence 
 - A searchable, source-filterable table of all 19 indicators, with a link back to each original source.
 - Bar chart: the AI adoption gap - 84% know what AI is, 74% know real-world AI uses, and 33.1% of internet-using establishments use AI.
 - Bar chart: commercial registrations - AI-related (24,693), cloud (7,362) and cybersecurity (11,274).
-- Bar chart: government AI readiness - 90% of government bodies have an AI strategy and 97% are using or developing AI solutions.
+- Bar chart: government AI readiness - 90% of government bodies have an AI strategy and 97% are using or developing AI.
 - A one-click download of the underlying CSV dataset.
 
 ## Dataset
