@@ -2,9 +2,9 @@
 
 A Streamlit app for exploring 19 headline indicators on artificial intelligence in Saudi Arabia, compiled by SaudiWe from official Saudi sources including CST, SDAIA, GASTAT, the National Centre for AI and the Ministry of Commerce.
 
-## Live app
+## Links
 
-- **Streamlit app:** https://saudi-ai-statistics-explorer.streamlit.app
+- **Streamlit app:** https://saudi-ai-statistics-explorer.streamlit.app (deployment from this repository on Streamlit Community Cloud is in progress)
 - **Statistics portal:** [Saudi Arabia AI Statistics 2026 - SaudiWe](https://saudiwe.com/en/saudi-arabia-ai-statistics-2026/)
 - **Dataset DOI:** [10.5281/zenodo.25190857](https://doi.org/10.5281/zenodo.25190857)
 
